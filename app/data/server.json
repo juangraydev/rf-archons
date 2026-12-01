@@ -1,0 +1,72 @@
+{
+  "content": {
+    "heroBadge": "LEVEL 50 • PURE CLASSIC EXPERIENCE",
+    "heroDescription": "A Level 50 Pure Classic server bringing back old-style Rising Force Online. Default EXP and mining rates, Default drop and Animus rates, and a Default sell rate.",
+    "serverType": "LEVEL 50",
+    "serverTypeDetail": "Classic",
+    "heading": "LEVEL 50 -",
+    "headingHighlight": "Classic SERVER",
+    "description": "Old-school PvP, PvP-ready items, and familiar default concepts—without overpowered edited donations or MU-like lightning skins.",
+    "footerDescription": "A Level 50 mid-rate PvP server bringing back old-style Rising Force Online, with PvP-ready items, Cash Points donations, and perks for guilds and streamers.",
+    "footerTagline": "LEVEL 50 • CLASSIC SERVER",
+    "metaDescription": "Join RF Archons of Novus for a Level 50 Classic server bringing back old-style Rising Force Online."
+  },
+  "rates": [
+    {
+      "label": "MAX LEVEL",
+      "value": "50",
+      "sub": "Level cap"
+    },
+    {
+      "label": "EXP RATE",
+      "value": "1x 2x",
+      "sub": "Experience"
+    },
+    {
+      "label": "DROP RATE",
+      "value": "Low",
+      "sub": "Item drops"
+    },
+    {
+      "label": "MINING RATE",
+      "value": "Default",
+      "sub": "Mining"
+    },
+    {
+      "label": "ANIMUS RATE",
+      "value": "Low",
+      "sub": "Animus"
+    },
+    {
+      "label": "SELL RATE",
+      "value": "LOW",
+      "sub": "NPC sales"
+    },
+    {
+      "label": "SERVER TYPE",
+      "value": "Pure Classic",
+      "sub": "Old-school style"
+    }
+  ],
+  "checklist": [
+    {
+      "title": "PvP & Classic Style",
+      "items": [
+        "Old Style Classic Experience",
+        "Bringing back old-style",
+        "Basic default concepts",
+        "No MU-like over-the-top lightning skins"
+      ]
+    },
+    {
+      "title": "Donations & Community Perks",
+      "items": [
+        "No overpowered edited donations",
+        "Cash Points donation",
+        "RMT priority server",
+        "Guild perks",
+        "Streamer perks"
+      ]
+    }
+  ]
+}

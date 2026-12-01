@@ -1,0 +1,32 @@
+{
+  "links": {
+    "discord": null,
+    "gamecpLogin": null,
+    "gamecpRegister": null,
+    "downloadsEnabled": null,
+    "googleDrive": null,
+    "mega": null,
+    "mediafire": null,
+    "facebook": "https://www.facebook.com/archonsofnovus/",
+    "website": "https://www.archonsofnovus.com"
+  },
+  "theme": {
+    "accent": "#362626",
+    "highlight": "#6b3900"
+  },
+  "logo": {
+    "heroScale": 100,
+    "effect": "glow"
+  },
+  "hero": {
+    "particles": "embers",
+    "particleCount": 28,
+    "title": "OLD-SCHOOL",
+    "titleHighlight": "PVP RETURNS",
+    "downloadButton": "DOWNLOAD CLIENT",
+    "discordButton": "JOIN DISCORD",
+    "showBadge": true,
+    "showStatusBar": true,
+    "overlayDarkness": 100
+  }
+}

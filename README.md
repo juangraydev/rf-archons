@@ -16,6 +16,25 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Local admin editor
+
+Run `npm run admin` from the `rfweb` directory and open the private URL printed in the terminal. Keep the terminal open while editing; stop the editor with Ctrl+C. The editor only listens on `127.0.0.1` and is not included in the deployed website. Anyone with access to the private URL or your local project files can edit the site, so do not share the URL.
+
+The editor manages news, guilds, streamers, crafting recipes, drops, server information, public links, the six existing site images, and orange/amber accent colors. Image replacements must use the existing PNG or WebP format, be at most 20 MB, and be no larger than 40 megapixels. The editor overwrites the corresponding project files; keep backups if needed. Accent colors change Tailwind orange and amber shades, while artwork and fixed decorative and race-specific colors retain their original colors.
+
+Changes are saved locally, not directly to Cloudflare. Rebuild and redeploy to publish them. In public link settings, inherited values use the corresponding `NEXT_PUBLIC_` deployment environment variable; an explicit value, including an empty value, takes precedence. Theme colors set to their original value retain the existing design.
+
+## Application structure
+
+- `app/page.tsx` is the Next.js entry point.
+- `app/rf_archons_of_novus_rising_force_online.jsx` manages page navigation and shared application state.
+- `app/components/home/` contains the individual home page sections.
+- `app/components/pages/` contains the home, download, crafting, and drop list views.
+- `app/components/shared/` contains the navigation, footer, modal, and other shared components.
+- `app/data/siteData.js` contains static site content. Admin-managed server information and public settings are in `app/data/server.json` and `app/data/settings.json`; the other JSON files described below remain in `public/`.
+
+The views use client-side state for navigation; they are not separate Next.js routes.
+
 ## News and events
 
 Edit `public/news/news.json` to update the News & Events section. Each item needs a unique numeric `id`, a `category` (`NEWS`, `EVENTS`, or `UPDATES`), `date`, `title`, `summary`, and `details`. The first item with `id` 1 is expanded by default. Rebuild and redeploy after changing the file.
@@ -40,7 +59,7 @@ The site plays `public/Music/ost.mp3` on a loop. Browsers may block autoplay wit
 
 ## Public links
 
-Configure these values in `.env.local` for local development and in the build environment for deployment. See `.env.example` for the variable names. All `NEXT_PUBLIC_` values are public and are embedded at build time, so rebuild and redeploy after changing them.
+Configure these values in the local admin editor, or leave them inherited and set `.env.local` for local development and the build environment for deployment. See `.env.example` for the variable names. All `NEXT_PUBLIC_` values are public and are embedded at build time, so rebuild and redeploy after changing them.
 
 - `NEXT_PUBLIC_DISCORD_URL`: Discord invite used by the home page and footer.
 - `NEXT_PUBLIC_DOWNLOADS_ENABLED`: set to `true` to enable download links, or `false` to show Coming Soon.

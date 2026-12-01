@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import server from "./data/server.json";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,8 +15,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "RF Archons of Novus | Rising Force Online",
-  description:
-    "Join RF Archons of Novus for a Level 55 mid-rate PvP server bringing back old-style Rising Force Online.",
+  description: server.content.metaDescription,
   icons: {
     icon: "/Images/logo.png",
   },

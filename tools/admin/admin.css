@@ -1,0 +1,22 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px system-ui, sans-serif; color: #eee; background: #17120f; }
+header { padding: 1.5rem 2rem; background: #251a13; border-bottom: 1px solid #6c3e21; }
+h1, h2 { margin: 0 0 .5rem; }
+header p { margin: 0; color: #d3c5b9; }
+main { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 2rem; max-width: 1200px; margin: auto; padding: 2rem; }
+nav { display: flex; flex-direction: column; gap: .5rem; }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; border: 1px solid #a56837; border-radius: .35rem; padding: .5rem .75rem; background: #4a2d1b; color: white; }
+button:hover { background: #704326; }
+button[aria-current="page"] { background: #a04d19; }
+input, textarea, select { width: 100%; padding: .5rem; border: 1px solid #8a7262; border-radius: .3rem; background: #100d0b; color: white; }
+input[type="checkbox"] { width: auto; }
+textarea { min-height: 5rem; resize: vertical; }
+label { display: block; margin: .75rem 0; font-weight: 600; }
+label input, label textarea, label select { margin-top: .25rem; }
+fieldset { margin: 1rem 0; padding: 1rem; border: 1px solid #70503a; border-radius: .4rem; }
+legend { padding: 0 .4rem; color: #f3c28f; font-weight: 700; }
+.actions { display: flex; gap: .5rem; margin: 1rem 0; }
+.image-card img { display: block; max-width: 320px; max-height: 200px; object-fit: contain; margin: 1rem 0; }
+#message { min-height: 1.5rem; color: #ffd18e; }
+@media (max-width: 700px) { main { display: block; padding: 1rem; } nav { flex-direction: row; flex-wrap: wrap; margin-bottom: 2rem; } }

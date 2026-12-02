@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Menu, X, ChevronDown, Hammer, Package } from 'lucide-react';
-import { GAMECP_LOGIN_URL, GAMECP_REGISTER_URL } from '../../data/siteData';
+import { GAMECP_LOGIN_URL, GAMECP_REGISTER_URL, SITE_NAME } from '../../data/siteData';
 import ArchonsLogo from './ArchonsLogo';
 
 const Navbar = ({ activePage, onNavigate, onScrollToSection }) => {
@@ -56,7 +56,7 @@ const Navbar = ({ activePage, onNavigate, onScrollToSection }) => {
         <button
           onClick={() => handleLinkClick(() => onNavigate('home'))}
           className="focus:outline-none cursor-pointer"
-          aria-label="RF Archons of Novus Home"
+          aria-label={`${SITE_NAME} Home`}
         >
           <ArchonsLogo size="sm" showText />
         </button>

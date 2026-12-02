@@ -1,11 +1,11 @@
-import { WAR_FEATURES } from '../../data/siteData';
+import { WAR_FEATURES, SITE_NAME } from '../../data/siteData';
 
 const BuiltForWarSection = () => (
   <section className="py-20">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="text-center max-w-2xl mx-auto mb-12">
         <span className="text-xs font-rajdhani font-bold tracking-[0.3em] uppercase text-amber-400">
-          WHY RF ARCHONS OF NOVUS
+          WHY {SITE_NAME.toUpperCase()}
         </span>
         <h2 className="mt-2 font-cinzel text-2xl sm:text-4xl font-black tracking-wide uppercase text-white">
           BUILT FOR <span className="text-amber-400">THE WAR</span>

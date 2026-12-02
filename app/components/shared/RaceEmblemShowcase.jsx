@@ -13,7 +13,7 @@ const RaceEmblemShowcase = ({ race }) => (
       className="relative w-full max-w-[512px] h-auto object-contain"
     />
 
-    <div
+    {/* <div
       className="absolute bottom-3 px-4 py-1 rounded-full text-[11px] font-rajdhani font-bold tracking-widest uppercase border backdrop-blur-md"
       style={{
         borderColor: `${race.accent}66`,
@@ -22,7 +22,7 @@ const RaceEmblemShowcase = ({ race }) => (
       }}
     >
       {race.id === 'bellato' ? 'MAU DIVISION' : race.id === 'cora' ? 'ANIMUS LEGION' : 'SIEGE ARTILLERY'}
-    </div>
+    </div> */}
   </div>
 );
 

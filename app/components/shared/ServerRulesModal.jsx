@@ -1,4 +1,5 @@
 import { X, Shield } from 'lucide-react';
+import { SITE_NAME } from '../../data/siteData';
 
 const ServerRulesModal = ({ open, onClose }) => {
   if (!open) return null;
@@ -15,7 +16,7 @@ const ServerRulesModal = ({ open, onClose }) => {
           <div className="flex items-center gap-2.5">
             <Shield className="w-5 h-5 text-amber-400" />
             <h3 className="font-cinzel text-base font-bold tracking-wider uppercase text-white">
-              RF Archons of Novus — Rules
+              {SITE_NAME} — Rules
             </h3>
           </div>
           <button

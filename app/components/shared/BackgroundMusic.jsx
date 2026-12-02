@@ -1,5 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
+import settings from '../../data/settings.json';
+
+const { autoplay = true, loop = true, volume = 100 } = settings.music ?? {};
 
 const BackgroundMusic = () => {
   const audioRef = useRef(null);
@@ -7,6 +10,8 @@ const BackgroundMusic = () => {
   const [message, setMessage] = useState('');
 
   useEffect(() => {
+    audioRef.current.volume = Math.min(1, Math.max(0, volume / 100));
+    if (!autoplay) return undefined;
     let active = true;
     audioRef.current.play().catch((error) => {
       if (active) {
@@ -36,8 +41,8 @@ const BackgroundMusic = () => {
       <audio
         ref={audioRef}
         src="/Music/ost.mp3"
-        loop
-        preload="auto"
+        loop={loop}
+        preload={autoplay ? 'auto' : 'none'}
         onPlay={() => { setIsPlaying(true); setMessage(''); }}
         onPause={() => setIsPlaying(false)}
         onError={() => setMessage('Music could not be loaded.')}

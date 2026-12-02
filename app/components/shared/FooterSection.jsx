@@ -1,4 +1,4 @@
-import { DISCORD_URL, FACEBOOK_URL, WEBSITE_URL, SERVER_CONTENT } from '../../data/siteData';
+import { DISCORD_URL, FACEBOOK_URL, WEBSITE_URL, SERVER_CONTENT, SITE_NAME } from '../../data/siteData';
 import ArchonsLogo from './ArchonsLogo';
 
 const FooterSection = ({ onNavigate, onScrollToSection, onOpenRules }) => (
@@ -120,7 +120,7 @@ const FooterSection = ({ onNavigate, onScrollToSection, onOpenRules }) => (
 
       {/* Bottom Copyright */}
       <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#786e65]">
-        <p>© 2026 RF Archons of Novus. All rights reserved. Fan-operated private server.</p>
+        <p>© 2026 {SITE_NAME}. All rights reserved. Fan-operated private server.</p>
         <p className="font-rajdhani font-semibold tracking-widest text-[11px] text-amber-500/75">
           {SERVER_CONTENT.footerTagline}
         </p>

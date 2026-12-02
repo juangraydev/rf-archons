@@ -13,6 +13,7 @@ export function createAdminServer(root) {
   const session = crypto.randomBytes(32).toString('hex');
   const maxJson = 2 * 1024 * 1024;
   const maxImage = 20 * 1024 * 1024;
+  const maxAudio = 30 * 1024 * 1024;
   let origin;
   const locks = new Map();
 
@@ -22,7 +23,7 @@ export function createAdminServer(root) {
       'Cache-Control': 'no-store',
       'X-Content-Type-Options': 'nosniff',
       'Referrer-Policy': 'no-referrer',
-      'Content-Security-Policy': "default-src 'self'; img-src 'self' blob:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+      'Content-Security-Policy': "default-src 'self'; img-src 'self' blob:; media-src 'self' blob:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
     });
     res.end(type.startsWith('application/json') ? JSON.stringify(data) : data);
   }
@@ -95,7 +96,7 @@ export function createAdminServer(root) {
     if (req.method === 'GET' && url.pathname === '/api/schema') {
       return send(res, 200, {
         sections: Object.fromEntries(Object.entries(sections).map(([id, { label, template }]) => [id, { label, template }])),
-        images: Object.fromEntries(Object.entries(images).map(([id, { label, format }]) => [id, { label, format }])),
+        images: Object.fromEntries(Object.entries(images).map(([id, { label, format, kind }]) => [id, { label, format, kind }])),
         choices,
       });
     }
@@ -109,7 +110,7 @@ export function createAdminServer(root) {
       const data = await fs.readFile(file);
       if (kind === 'images') {
         res.setHeader('ETag', `"${revision(data)}"`);
-        return send(res, 200, data, `image/${definition.format}`);
+        return send(res, 200, data, definition.kind === 'audio' ? 'audio/mpeg' : `image/${definition.format}`);
       }
       return send(res, 200, { data: JSON.parse(data.toString('utf8')), revision: revision(data) });
     }
@@ -125,6 +126,13 @@ export function createAdminServer(root) {
         const output = Buffer.from(`${JSON.stringify(value, null, 2)}\n`);
         await replaceFile(file, output);
         return send(res, 200, { revision: revision(output) });
+      }
+      if (definition.kind === 'audio') {
+        const audio = await body(req, maxAudio);
+        const isMp3 = audio.length > 1024 && (audio.subarray(0, 3).toString('latin1') === 'ID3' || (audio[0] === 0xff && (audio[1] & 0xe0) === 0xe0));
+        if (!isMp3) return send(res, 400, { error: 'Please select a valid MP3 file' });
+        await replaceFile(file, audio);
+        return send(res, 200, { revision: revision(audio) });
       }
       const input = await body(req, maxImage);
       const pipeline = sharp(input, { limitInputPixels: 40000000, failOn: 'error' });

@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import raceImage from '../../../public/Images/race.webp';
-import { GAMECP_REGISTER_URL } from '../../data/siteData';
+import { GAMECP_REGISTER_URL, SITE_NAME } from '../../data/siteData';
 import { CheckCircle2 } from 'lucide-react';
 
 const JoinCtaBannerSection = ({ onNavigate }) => (
@@ -13,7 +13,7 @@ const JoinCtaBannerSection = ({ onNavigate }) => (
               YOUR RACE NEEDS <span className="text-amber-400">YOU</span>
             </h2>
             <p className="text-sm text-[#d6cdc5] max-w-lg">
-              Enlist in RF Archons of Novus today and claim your Free OBT Starter Pack upon reaching Level 30. The fires of Crag Mine are burning.
+              Enlist in {SITE_NAME} today and claim your Free OBT Starter Pack upon reaching Level 30. The fires of Crag Mine are burning.
             </p>
             <ul className="space-y-2.5 text-sm text-[#faf6f0]">
               <li className="flex items-center gap-2.5">

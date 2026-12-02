@@ -134,6 +134,8 @@ export const GAMECP_LOGIN_URL = settings.links.gamecpLogin ?? process.env.NEXT_P
 export const GAMECP_REGISTER_URL = settings.links.gamecpRegister ?? process.env.NEXT_PUBLIC_GAMECP_REGISTER_URL;
 export const FACEBOOK_URL = settings.links.facebook;
 export const WEBSITE_URL = settings.links.website;
+export const SITE_NAME = settings.site.name.trim() || 'RF Ragnarok';
+export const SITE_TAGLINE = settings.site.tagline;
 
 export const DOWNLOAD_MIRRORS = [
   {

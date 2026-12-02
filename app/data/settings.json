@@ -15,18 +15,29 @@
     "highlight": "#6b3900"
   },
   "logo": {
-    "heroScale": 100,
-    "effect": "glow"
+    "heroScale": 110,
+    "effect": "float"
+  },
+  "site": {
+    "name": "RF Ragnarok",
+    "tagline": "Classic RF Online Experience",
+    "tabTitle": "RF Ragnarok | Rising Force Online"
   },
   "hero": {
-    "particles": "embers",
-    "particleCount": 28,
+    "particles": "rain",
+    "particleCount": 50,
     "title": "OLD-SCHOOL",
     "titleHighlight": "PVP RETURNS",
     "downloadButton": "DOWNLOAD CLIENT",
     "discordButton": "JOIN DISCORD",
-    "showBadge": true,
-    "showStatusBar": true,
-    "overlayDarkness": 100
+    "showBadge": false,
+    "showStatusBar": false,
+    "overlayDarkness": 25
+  },
+  "music": {
+    "enabled": false,
+    "autoplay": false,
+    "loop": false,
+    "volume": 100
   }
 }

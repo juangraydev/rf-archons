@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import server from "./data/server.json";
+import settings from "./data/settings.json";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,10 +15,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "RF Archons of Novus | Rising Force Online",
+  title: settings.site.tabTitle.trim() || `${settings.site.name.trim() || "RF Ragnarok"} | Rising Force Online`,
   description: server.content.metaDescription,
   icons: {
-    icon: "/Images/logo.png",
+    icon: "/Images/favicon.png",
   },
 };
 

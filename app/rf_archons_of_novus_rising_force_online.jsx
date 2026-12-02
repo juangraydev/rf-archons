@@ -414,7 +414,7 @@ export default function App() {
 
       {/* Toast Notification */}
       <ToastNotification message={toastMessage} />
-      <BackgroundMusic />
+      {settings.music.enabled && <BackgroundMusic />}
     </div>
   );
 }

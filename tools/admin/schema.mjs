@@ -40,6 +40,8 @@ const sections = {
       links: { discord: null, gamecpLogin: null, gamecpRegister: null, downloadsEnabled: null, googleDrive: null, mega: null, mediafire: null, facebook: '', website: '' },
       theme: { accent: null, highlight: null },
       logo: { heroScale: 100, effect: 'glow' },
+      site: { name: 'RF Ragnarok', tagline: 'Classic RF Online Experience', tabTitle: 'RF Ragnarok | Rising Force Online' },
+      music: { enabled: true, autoplay: true, loop: true, volume: 100 },
       hero: { particles: 'embers', particleCount: 28, title: 'OLD-SCHOOL', titleHighlight: 'PVP RETURNS', downloadButton: 'DOWNLOAD CLIENT', discordButton: 'JOIN DISCORD', showBadge: true, showStatusBar: true, overlayDarkness: 100 },
     },
   },
@@ -47,6 +49,8 @@ const sections = {
 
 const images = {
   logo: { label: 'Logo', file: 'public/Images/logo.png', format: 'png' },
+  favicon: { label: 'Tab icon (PNG, square)', file: 'public/Images/favicon.png', format: 'png' },
+  ost: { label: 'Background music (MP3, max 30 MB)', file: 'public/Music/ost.mp3', format: 'mp3', kind: 'audio' },
   background: { label: 'Hero background', file: 'public/Images/section1-background.webp', format: 'webp' },
   bellato: { label: 'Bellato race', file: 'public/Images/bcc.webp', format: 'webp' },
   cora: { label: 'Cora race', file: 'public/Images/ccc.webp', format: 'webp' },
@@ -114,6 +118,7 @@ function validateSection(id, value) {
     if (!choices.particles.includes(value.hero.particles)) throw new Error('Invalid particle effect');
     if (value.hero.particleCount > 80) throw new Error('particleCount must be between 0 and 80');
     if (value.hero.overlayDarkness > 200) throw new Error('overlayDarkness must be between 0 and 200');
+    if (value.music.volume > 100) throw new Error('volume must be between 0 and 100');
   }
 }
 

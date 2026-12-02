@@ -125,19 +125,20 @@ function renderValue(parent, name, template, get, set, path = '') {
       if (input.type === 'number') { input.min = '0'; input.step = '1'; }
       input.value = value === null ? '' : value;
       input.addEventListener('input', () => { set(typeof template === 'number' ? Number(input.value) : input.value); dirty = true; });
-      if (name === 'heroScale') {
-        input.min = '25';
-        input.max = '200';
+      if (name === 'heroScale' || name === 'volume') {
+        const range = name === 'volume' ? [0, 100] : [25, 200];
+        input.min = String(range[0]);
+        input.max = String(range[1]);
         const slider = element('input');
         slider.type = 'range';
-        slider.min = '25';
-        slider.max = '200';
+        slider.min = String(range[0]);
+        slider.max = String(range[1]);
         slider.step = '5';
         slider.value = value;
-        slider.setAttribute('aria-label', 'Hero logo size percent');
+        slider.setAttribute('aria-label', name === 'volume' ? 'Music volume percent' : 'Hero logo size percent');
         slider.addEventListener('input', () => { input.value = slider.value; set(Number(slider.value)); dirty = true; });
         input.addEventListener('input', () => { slider.value = input.value; });
-        colorLabel = element('label', 'Hero logo size (%, 100 = default)');
+        colorLabel = element('label', name === 'volume' ? 'Music volume (%)' : 'Hero logo size (%, 100 = default)');
         colorLabel.append(slider);
       }
       if (template === null) {
@@ -337,20 +338,22 @@ async function openImages() {
   const sequence = ++loadSequence;
   current = 'images';
   updateNavigation();
-  title.textContent = 'Images';
-  description.textContent = 'Replace an image with the same format (PNG or WebP). Maximum 20 MB and 40 megapixels. The existing project file will be overwritten.';
+  title.textContent = 'Images and music';
+  description.textContent = 'Replace an image with the same format (PNG or WebP; max 20 MB and 40 megapixels) or the background music with an MP3 (max 30 MB). The existing project file will be overwritten.';
   message.textContent = '';
   editor.replaceChildren();
   for (const [id, info] of Object.entries(schema.images)) {
     const card = element('fieldset');
     card.className = 'image-card';
     card.append(element('legend', info.label));
-    const preview = element('img');
-    preview.alt = info.label;
+    const isAudio = info.kind === 'audio';
+    const mime = isAudio ? 'audio/mpeg' : `image/${info.format}`;
+    const preview = element(isAudio ? 'audio' : 'img');
+    if (isAudio) { preview.controls = true; preview.preload = 'none'; } else preview.alt = info.label;
     card.append(preview);
     const input = element('input');
     input.type = 'file';
-    input.accept = `image/${info.format}`;
+    input.accept = mime;
     card.append(input);
     let imageRevision;
     async function refresh() {
@@ -360,9 +363,9 @@ async function openImages() {
       if (preview.src.startsWith('blob:')) URL.revokeObjectURL(preview.src);
       preview.src = URL.createObjectURL(blob);
     }
-    card.append(button('Replace image', async () => {
+    card.append(button(isAudio ? 'Replace music' : 'Replace image', async () => {
       if (saving) return;
-      if (!input.files.length) { message.textContent = 'Choose an image first.'; return; }
+      if (!input.files.length) { message.textContent = isAudio ? 'Choose an MP3 first.' : 'Choose an image first.'; return; }
       if (!confirm(`Overwrite ${info.label}?`)) return;
       try {
         saving = true;
@@ -370,14 +373,14 @@ async function openImages() {
         message.textContent = 'Uploading...';
         await request(`/api/images/${id}`, {
           method: 'PUT',
-          headers: { 'Content-Type': `image/${info.format}`, 'If-Match': imageRevision },
+          headers: { 'Content-Type': mime, 'If-Match': imageRevision },
           body: input.files[0],
         });
         input.value = '';
         await refresh();
         message.textContent = id === 'logo'
           ? 'Image saved. To recolor the site from it, open Public links and colors and choose Match colors to logo. Rebuild and redeploy to publish.'
-          : 'Image saved. Rebuild and redeploy to publish.';
+          : `${isAudio ? 'Music' : 'Image'} saved. Rebuild and redeploy to publish.`;
       } catch (error) { message.textContent = error.message; }
       finally { saving = false; editor.inert = false; }
     }));
@@ -399,7 +402,7 @@ async function start() {
       item.dataset.section = id;
       navigation.append(item);
     }
-    const imageButton = button('Images', openImages);
+    const imageButton = button('Images and music', openImages);
     imageButton.dataset.section = 'images';
     navigation.append(imageButton);
     await openSection('news');

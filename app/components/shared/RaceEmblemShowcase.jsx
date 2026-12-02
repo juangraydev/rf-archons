@@ -5,7 +5,7 @@ const RaceEmblemShowcase = ({ race }) => (
     <div
       className="absolute w-64 h-64 rounded-full blur-3xl opacity-40 transition-all duration-500"
       style={{ background: `radial-gradient(circle, ${race.accent}, transparent 70%)` }}
-    />
+    /> 
     <Image
       src={race.image}
       alt={`${race.name} warrior`}

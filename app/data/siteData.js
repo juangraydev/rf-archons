@@ -1,7 +1,7 @@
 import bellatoImage from '../../public/Images/bcc.webp';
 import coraImage from '../../public/Images/ccc.webp';
 import accretiaImage from '../../public/Images/acc.webp';
-import { Shield, Users, Flame, Server, Sparkles, MessageSquare } from 'lucide-react';
+import { Shield, Flame, Server, Sparkles, MessageSquare } from 'lucide-react';
 import settings from './settings.json';
 import server from './server.json';
 
@@ -92,7 +92,7 @@ export const WAR_FEATURES = [
     icon: Sparkles,
     title: 'BALANCED ECONOMY',
     description:
-      'Every end-game Relic, Leon, and +5/+6 upgrade is farmable through Pit Bosses, crafting, and player-driven trading.',
+      'Every Leon and +5/+6 upgrade is farmable through Pit Bosses, crafting, and player-driven trading.',
   },
   {
     icon: MessageSquare,
@@ -105,12 +105,6 @@ export const WAR_FEATURES = [
     title: 'COMPETITIVE CHIP WARS',
     description:
       'Three daily Crag Mine wars with live Archon commands, Holystone Keeper battles, and lucrative Ore Mine control.',
-  },
-  {
-    icon: Users,
-    title: 'CUSTOM GUILD SYSTEMS',
-    description:
-      'Enhanced guild leaderboards, weekly 8v8 arena brackets, custom emblems, and shared Pit Boss raid bounties.',
   },
   {
     icon: Server,
@@ -145,7 +139,6 @@ export const DOWNLOAD_MIRRORS = [
     speed: 'High Speed • Global',
     size: '2.45 GB',
     version: 'v2.2.3.2 Full',
-    file: 'RF_ArchonsOfNovus_v2.2.3.2.rar',
     sha256: '8f4a2e91c7d3...b904e1',
     accent: 'from-amber-500 via-orange-600 to-red-600',
     url: settings.links.googleDrive ?? process.env.NEXT_PUBLIC_DOWNLOAD_GOOGLE_DRIVE_URL,
@@ -157,7 +150,6 @@ export const DOWNLOAD_MIRRORS = [
     speed: 'Encrypted • Fast SEA',
     size: '2.45 GB',
     version: 'v2.2.3.2 Full',
-    file: 'RF_ArchonsOfNovus_v2.2.3.2.rar',
     sha256: '8f4a2e91c7d3...b904e1',
     accent: 'from-red-600 to-orange-700',
     url: settings.links.mega ?? process.env.NEXT_PUBLIC_DOWNLOAD_MEGA_URL,
@@ -169,7 +161,6 @@ export const DOWNLOAD_MIRRORS = [
     speed: 'Resume Supported',
     size: '2.45 GB',
     version: 'v2.2.3.2 Full',
-    file: 'RF_ArchonsOfNovus_v2.2.3.2.rar',
     sha256: '8f4a2e91c7d3...b904e1',
     accent: 'from-orange-500 to-amber-700',
     url: settings.links.mediafire ?? process.env.NEXT_PUBLIC_DOWNLOAD_MEDIAFIRE_URL,
@@ -189,7 +180,7 @@ export const INSTALL_STEPS = [
   {
     step: '01',
     title: 'Download & Extract Full Client',
-    desc: 'Download the full client archive from any mirror above and extract it to a clean folder (e.g., C:\\Games\\RF_ArchonsOfNovus) using WinRAR or 7-Zip.',
+    desc: 'Download the full client archive from any mirror above and extract it to a clean folder (e.g., C:\\Games\\RFClient) using WinRAR or 7-Zip.',
   },
   {
     step: '02',
@@ -199,7 +190,7 @@ export const INSTALL_STEPS = [
   {
     step: '03',
     title: 'Run Launcher as Admin',
-    desc: 'Right-click ArchonsLauncher.exe and select "Run as Administrator". Allow the auto-updater to verify and apply the latest patch files.',
+    desc: 'Right-click Launcher.exe and select "Run as Administrator". Allow the auto-updater to verify and apply the latest patch files.',
   },
   {
     step: '04',

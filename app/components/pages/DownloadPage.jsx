@@ -46,7 +46,6 @@ const DownloadPage = ({ onNotify }) => (
                 <h3 className="font-cinzel text-base font-bold text-white">{mirror.name}</h3>
                 <p className="mt-1 text-xs text-[#a89f96]">{mirror.speed} • {mirror.version}</p>
                 <div className="mt-3 space-y-1.5 text-[11px] font-mono bg-black/35 px-2.5 py-2 rounded border border-orange-500/15">
-                  <div className="text-amber-200/90 truncate">{mirror.file}</div>
                   <div className="text-[#8a7f76] flex items-center justify-between gap-1">
                     <span className="truncate">SHA-256: {mirror.sha256}</span>
                     <button

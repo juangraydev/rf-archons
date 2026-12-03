@@ -8,10 +8,10 @@ const RankingsSection = () => {
   const [searchQuery, setSearchQuery] = useState('');
 
   const boardTabs = [
-    { id: 'PLAYERS', label: 'Top Players' },
     { id: 'GUILDS', label: 'Top Guilds' },
-    { id: 'PVP', label: 'PvP Points' },
-    { id: 'ARCHONS', label: 'Archons / Council' },
+    { id: 'PLAYERS', label: 'Top Cpt' },
+    { id: 'PVP', label: 'Top Killer' },
+    { id: 'ARCHONS', label: 'Top Playtime' },
   ];
 
   const getRankBadge = (rank) => {
@@ -91,8 +91,8 @@ const RankingsSection = () => {
     <section id="ranking" className="py-20 scroll-mt-20">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-8">
-          <span className="text-xs font-rajdhani font-bold tracking-[0.3em] uppercase text-amber-400">
-            HALL OF ARCHONS
+          <span className="text-xs font-rajdhani font-bold tracking-[0.3em] normal-case text-amber-400">
+            Hall of Ragnarok
           </span>
           <h2 className="mt-2 font-cinzel text-2xl sm:text-4xl font-black tracking-wide uppercase text-white">
             SERVER <span className="text-amber-400">RANKINGS</span>

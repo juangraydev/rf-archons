@@ -1,14 +1,14 @@
 {
   "links": {
-    "discord": null,
-    "gamecpLogin": null,
-    "gamecpRegister": null,
-    "downloadsEnabled": null,
-    "googleDrive": null,
-    "mega": null,
-    "mediafire": null,
-    "facebook": "https://www.facebook.com/archonsofnovus/",
-    "website": "https://www.archonsofnovus.com"
+    "discord": "https://discord.gg/gn6tbtyUs",
+    "gamecpLogin": "https://gcp.rfonline-ragnarok.com",
+    "gamecpRegister": "https://gcp.rfonline-ragnarok.com",
+    "downloadsEnabled": false,
+    "googleDrive": "https://drive.google.com/file/d/1qFmyYvmfJLoSxs8xUD7C6EiYL3na7I2E/view?usp=sharing",
+    "mega": "https://mega.nz/file/FIBQnRBJ#F0feBi8tX9ssbeTb8H81cVF-hgB0IEO8p0TtKxEPc7g",
+    "mediafire": "https://www.mediafire.com/file/xf8a3ohiox5fxf3/RF_RAGNAROK.rar/file",
+    "facebook": "https://www.facebook.com/rf.ragnarok.2026",
+    "website": "https://rfonline-ragnarok.com"
   },
   "theme": {
     "accent": "#362626",

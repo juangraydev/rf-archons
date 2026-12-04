@@ -76,13 +76,6 @@ const HeroSection = ({ onNavigate }) => {
           <ArchonsLogo size="lg" />
         </div>
 
-        <h1 className="hero-title font-cinzel font-black text-2xl sm:text-4xl md:text-5xl tracking-wider uppercase text-white">
-          {hero.title ?? 'OLD-SCHOOL'}{' '}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-orange-400 to-[var(--t-deep-hi)] drop-shadow-[0_0_20px_color-mix(in_srgb,var(--t-accent)_65%,transparent)]">
-            {hero.titleHighlight ?? 'PVP RETURNS'}
-          </span>
-        </h1>
-
         <p className="hero-description mt-3 max-w-2xl mx-auto text-sm sm:text-base text-[#d6cdc5] leading-relaxed">
           {SERVER_CONTENT.heroDescription}
         </p>

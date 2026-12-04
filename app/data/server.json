@@ -18,50 +18,30 @@
       "sub": "Level cap"
     },
     {
-      "label": "EXP RATE",
-      "value": "1x 2x",
-      "sub": "Experience"
+      "label": "Classic",
+      "value": "Server",
+      "sub": "Server Type"
     },
     {
-      "label": "DROP RATE",
-      "value": "Low",
-      "sub": "Item drops"
+      "label": "Low Rate",
+      "value": "Server Rate",
+      "sub": ""
     },
     {
-      "label": "MINING RATE",
-      "value": "Default",
-      "sub": "Mining"
+      "label": "RMT Friendly",
+      "value": "Sell Rate",
+      "sub": ""
     },
     {
-      "label": "ANIMUS RATE",
-      "value": "Low",
-      "sub": "Animus"
+      "label": "Cash Coin Donation",
+      "value": "Donation",
+      "sub": ""
     },
     {
-      "label": "SELL RATE",
-      "value": "LOW",
-      "sub": "NPC sales"
+      "label": "Premium Service",
+      "value": "Premium Service",
+      "sub": ""
     }
   ],
-  "checklist": [
-    {
-      "title": "PvP & Classic Style",
-      "items": [
-        "Old Style Classic Experience",
-        "Bringing back old-style",
-        "Basic default concepts",
-        "No MU-like over-the-top lightning skins"
-      ]
-    },
-    {
-      "title": "Donations & Community Perks",
-      "items": [
-        "No overpowered edited donations",
-        "Cash Points donation",
-        "RMT priority server",
-        "Guild perks",
-        "Streamer perks"
-      ]
-    }
-  ]
+  "checklist": []
 }
